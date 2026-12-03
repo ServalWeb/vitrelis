@@ -49,10 +49,16 @@
       </div>
       <label>E-mail<input name="email" type="email" required placeholder="vous@exemple.fr"></label>
       <div class="row2">
-        <label>Vous êtes<select name="type"><option>Particulier</option><option>Commerce</option></select></label>
+        <label>Vous êtes<select name="type"><option>Particulier</option><option>Commerce / entreprise</option></select></label>
         <label>Commune<input name="ville" placeholder="Grenoble"></label>
       </div>
+      <label>Adresse<input name="adresse" autocomplete="street-address" placeholder="N° et rue"></label>
+      <label class="siret" hidden><span>SIRET <span class="opt">(facultatif)</span></span><input name="siret" inputmode="numeric" placeholder="14 chiffres"></label>
       <label>Votre besoin<textarea name="message" placeholder="Ex. : 8 fenêtres et 1 baie vitrée, au 2e étage."></textarea></label>
+      <div class="photos">
+        <span>📷 Des photos de vos vitres ? Envoyez-les au 07 78 56 05 25 :</span>
+        <div><a class="btn btn-ghost" href="https://wa.me/33778560525" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-ghost" href="sms:+33778560525">SMS</a></div>
+      </div>
       <button class="btn btn-primary" type="submit">Envoyer ma demande</button>
       <p class="form-ok" id="formOk">Merci ! Votre demande a bien été envoyée. Nous vous répondons rapidement.</p>
       <p class="form-err" id="formErr">L'envoi n'a pas fonctionné. Appelez-nous au 07 78 56 05 25 ou écrivez à vitrelis.pro@gmail.com.</p>

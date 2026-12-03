@@ -35,8 +35,8 @@
   <span class="sparkle" style="top:20%;right:8%">✦</span>
   <div class="wrap">
     <p class="crumbs"><a href="index.html">Accueil</a> › Zone d'intervention</p>
-    <h1>Basés à Varces, chez vous en quelques minutes</h1>
-    <p class="lead">Sud grenoblois et agglomération de Grenoble. Déplacement inclus dans un rayon de 10 km.</p>
+    <h1>Basé à Varces, chez vous en quelques minutes</h1>
+    <p class="lead">Sud grenoblois et agglomération de Grenoble. Déplacement inclus jusqu'à 10 km par la route.</p>
   </div>
 </div>
 
@@ -45,15 +45,16 @@
     <div class="reveal">
       <span class="tag">Communes desservies</span>
       <h2 class="title">Nous venons jusqu'à vous</h2>
-      <p class="lead">Votre commune n'est pas dans la liste ? Contactez-nous, nous intervenons aussi au-delà avec un petit supplément de déplacement.</p>
+      <p class="lead">Recherchez votre commune pour connaître la distance par la route, le temps de trajet et le coût du déplacement.</p>
+      <div class="cherche" id="zoneVille"><input type="search" placeholder="🔍 Tapez votre commune (ex. : Vizille)" autocomplete="off" aria-label="Rechercher votre commune"><ul class="suggestions" role="listbox"></ul></div>
       <div class="towns">
         <span class="main">Varces-Allières-et-Risset</span><span>Le Pont-de-Claix</span><span>Claix</span><span>Vif</span><span>Saint-Paul-de-Varces</span><span>Seyssins</span><span>Échirolles</span><span>Seyssinet-Pariset</span><span>Grenoble</span><span>Eybens</span><span>Champagnier</span><span>Jarrie</span><span>Fontaine</span><span>Saint-Martin-d'Hères</span><span>Sassenage</span><span>Meylan</span>
       </div>
       <div class="trajet" id="trajet">
-        <p class="trajet-vide">👆 Cliquez sur votre commune pour voir la distance, le temps de trajet et le coût du déplacement.</p>
+        <p class="trajet-vide">👆 Tapez ou cliquez sur votre commune pour voir la distance, le temps de trajet et le coût du déplacement.</p>
       </div>
       <div class="extras" style="margin-top:28px">
-        <b>Déplacement :</b>
+        <b>Déplacement (par la route) :</b>
         <span>0 à 10 km <em>inclus</em></span>
         <span>10 à 25 km <em>+5 €</em></span>
         <span>Au-delà de 25 km <em>+10 €</em></span>
@@ -62,10 +63,12 @@
     <div class="map reveal">
       <div id="carte" role="img" aria-label="Carte satellite de la zone d'intervention autour de Varces"></div>
       <div class="legende">
-        <span><i class="l1"></i>0 à 10 km · inclus</span>
-        <span><i class="l2"></i>10 à 25 km · +5 €</span>
+        <span><i class="l1"></i>Déplacement inclus</span>
+        <span><i class="l2"></i>+5 €</span>
+        <span><i class="l4"></i>+10 €</span>
         <span><i class="l3"></i>Vitrelis · Varces</span>
       </div>
+      <p class="carte-note">Distances calculées par la route depuis Varces.</p>
     </div>
   </div>
 </section>

@@ -234,8 +234,30 @@
   #carte .hors-ligne{height:100%;display:grid;place-items:center;text-align:center;color:var(--navy);font-weight:600;padding:20px}
   .legende{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 6px 2px;font-size:.88rem;color:var(--muted)}
   .legende i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-2px}
-  .legende .l1{background:rgba(79,134,198,.45);border:2px solid #4f86c6}
-  .legende .l2{border:2px dashed #a9cbea;background:rgba(169,203,234,.2)}
+  .legende .l1{background:#2fae74;border:2px solid #fff;box-shadow:0 0 0 1px #2fae74}
+  .legende .l2{background:#f2b632;border:2px solid #fff;box-shadow:0 0 0 1px #f2b632}
+  .legende .l4{background:#e0685a;border:2px solid #fff;box-shadow:0 0 0 1px #e0685a}
+  .carte-note{font-size:.8rem;color:var(--muted);padding:2px 6px 0}
+
+  /* Recherche de commune */
+  .cherche{position:relative;margin-top:22px;max-width:460px}
+  .cherche input{width:100%;padding:13px 18px;border-radius:999px;border:1.5px solid var(--sky);background:#fff;font-size:1rem;box-shadow:0 6px 18px rgba(79,134,198,.12)}
+  .suggestions{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;max-height:300px;overflow-y:auto}
+  .suggestions.ouverte{display:block}
+  .suggestions li{padding:10px 16px;cursor:pointer;color:var(--ink);font-size:.95rem}
+  .suggestions li small{color:var(--muted);margin-left:6px}
+  .suggestions li:hover,.suggestions li.actif{background:var(--ice);color:var(--navy)}
+  .suggestions li.vide{color:var(--muted);cursor:default}
+  .cherche.sombre{margin:0;width:220px;max-width:100%}
+  .cherche.sombre input{padding:7px 14px;font-size:.92rem;background:var(--navy-dark);color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:none}
+  .cherche.sombre input::placeholder{color:rgba(255,255,255,.6)}
+
+  /* Formulaire : SIRET + photos */
+  [hidden]{display:none!important}
+  .opt{font-weight:400;color:var(--muted)}
+  .photos{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:var(--ice);border-radius:12px;padding:12px 14px;font-size:.88rem;color:var(--navy-dark);font-weight:600}
+  .photos div{display:flex;gap:8px}
+  .photos .btn{padding:8px 16px;font-size:.88rem}
   .legende .l3{background:var(--navy);border:3px solid #fff;box-shadow:0 0 0 2px var(--navy)}
   .pin{width:22px;height:22px;border-radius:50%;background:var(--navy);border:4px solid #fff;box-shadow:0 0 0 3px rgba(36,64,107,.45),0 4px 12px rgba(0,0,0,.4)}
   .leaflet-tooltip.etiquette{background:var(--navy);color:#fff;border:0;font-weight:700;font-size:.85rem;padding:6px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.3)}

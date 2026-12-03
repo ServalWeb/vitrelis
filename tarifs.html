@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tarifs · Vitrelis, lavage de vitres à Grenoble</title>
-<meta name="description" content="Tarifs Vitrelis : fenêtre 7 €, baie vitrée 15 €, véranda 20 € le mètre linéaire, vitrines de commerces dès 40 €. Devis gratuit.">
+<meta name="description" content="Tarifs Vitrelis : petite vitre 5 €, fenêtre 7 €, baie vitrée 15 €, véranda 20 € le mètre linéaire, vitrines de commerces dès 30 €. Devis gratuit.">
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -45,7 +45,10 @@
         <h3>Particuliers</h3>
         <p class="sub">Maison, appartement, véranda</p>
         <ul>
+          <li><span>Petite vitre<small>vasistas, lucarne…</small></span><strong>5 €</strong></li>
           <li><span>Fenêtre</span><strong>7 €</strong></li>
+          <li><span>Demi-baie vitrée</span><strong>10 €</strong></li>
+          <li><span>Porte-fenêtre</span><strong>15 €</strong></li>
           <li><span>Baie vitrée</span><strong>15 €</strong></li>
           <li><span>Véranda<small>le mètre linéaire</small></span><strong>20 €</strong></li>
           <li><span>Minimum par passage</span><strong>30 €</strong></li>
@@ -56,37 +59,40 @@
         <h3>Commerces</h3>
         <p class="sub">Abonnement mensuel, prix par passage</p>
         <ul>
-          <li><span>Petite vitrine</span><strong><small class="des">à partir de</small>40 €</strong></li>
+          <li><span>Petite vitrine</span><strong><small class="des">à partir de</small>30 €</strong></li>
           <li><span>Moyenne vitrine</span><strong><small class="des">à partir de</small>60 €</strong></li>
           <li><span>Grande vitrine</span><strong><small class="des">à partir de</small>80 €</strong></li>
         </ul>
-        <div class="freq"><span>Chaque semaine</span><span>2 fois par mois</span><span>1 fois par mois</span></div>
+        <div class="freq"><span>Chaque semaine</span><span>1 fois par mois</span><span>2 fois par mois</span></div>
       </div>
     </div>
     <div class="extras reveal">
       <b>Suppléments :</b>
-      <span>1er passage <em>+20 %</em></span>
+      <span>1er passage (vitres sales) <em>+30 %</em></span>
       <span>Accès difficile <em>+15 %</em></span>
       <span>En hauteur <em>+20 %</em></span>
-      <span>Au-delà de 10 km <em>+5 €</em></span>
+      <span>De 10 à 25 km par la route <em>+5 €</em></span>
       <span>Au-delà de 25 km <em>+10 €</em></span>
     </div>
 
     <div class="sim reveal">
       <div>
         <h3>Estimez votre prix (particuliers)</h3>
-        <div class="sim-row"><span>Fenêtres (7 €)</span><div class="stepper" data-k="f"><button type="button">−</button><output>6</output><button type="button">+</button></div></div>
-        <div class="sim-row"><span>Baies vitrées (15 €)</span><div class="stepper" data-k="b"><button type="button">−</button><output>1</output><button type="button">+</button></div></div>
-        <div class="sim-row"><span>Véranda, mètres linéaires (20 €)</span><div class="stepper" data-k="v"><button type="button">−</button><output>0</output><button type="button">+</button></div></div>
-        <div class="sim-row"><span>Votre commune</span><select id="simVille" class="sim-select"></select></div>
+        <div class="sim-row"><span>Petites vitres (5 €)</span><div class="stepper" data-k="p"><button type="button" aria-label="Moins">−</button><output>0</output><button type="button" aria-label="Plus">+</button></div></div>
+        <div class="sim-row"><span>Fenêtres (7 €)</span><div class="stepper" data-k="f"><button type="button" aria-label="Moins">−</button><output>0</output><button type="button" aria-label="Plus">+</button></div></div>
+        <div class="sim-row"><span>Demi-baies vitrées (10 €)</span><div class="stepper" data-k="d"><button type="button" aria-label="Moins">−</button><output>0</output><button type="button" aria-label="Plus">+</button></div></div>
+        <div class="sim-row"><span>Portes-fenêtres (15 €)</span><div class="stepper" data-k="pf"><button type="button" aria-label="Moins">−</button><output>0</output><button type="button" aria-label="Plus">+</button></div></div>
+        <div class="sim-row"><span>Baies vitrées (15 €)</span><div class="stepper" data-k="b"><button type="button" aria-label="Moins">−</button><output>0</output><button type="button" aria-label="Plus">+</button></div></div>
+        <div class="sim-row"><span>Véranda, au mètre linéaire (20 €)</span><div class="stepper" data-k="v"><button type="button" aria-label="Moins">−</button><output>0</output><button type="button" aria-label="Plus">+</button></div></div>
+        <div class="sim-row"><span>Votre commune</span><div class="cherche sombre" id="simVille"><input type="search" placeholder="Tapez votre commune…" autocomplete="off" aria-label="Votre commune"><ul class="suggestions" role="listbox"></ul></div></div>
       </div>
       <div class="sim-result">
         <small>Prix estimé du passage</small>
-        <div class="big" id="simNet">57 €</div>
-        <small id="simDep">déplacement inclus</small>
+        <div class="big" id="simNet">0 €</div>
+        <small id="simDep">ajoutez vos vitres</small>
       </div>
     </div>
-    <p class="form-note reveal" style="margin-top:14px">Estimation déplacement compris, hors suppléments (1er passage, hauteur, accès difficile). Le devis final est gratuit.</p>
+    <p class="form-note reveal" style="margin-top:14px">Estimation indicative : vitres + déplacement, hors suppléments (1er passage, hauteur, accès difficile). Le devis final est gratuit.</p>
   </div>
 </section>
 
