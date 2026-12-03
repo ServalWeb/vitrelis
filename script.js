@@ -167,13 +167,6 @@ if (blocCarte) {
       L.polygon(ZONES_ROUTE[10], { color: '#2fae74', weight: 3, fillColor: '#2fae74', fillOpacity: .25 }).addTo(carte);
       bounds = z20.getBounds().extend(bounds).pad(.03);
     }
-    Object.entries(COMMUNES).forEach(([nom, c]) => {
-      if (!c.km) return;
-      L.circleMarker(c.pos, { radius: 7, color: '#fff', weight: 2, fillColor: COULEURS[supplement(c.km)], fillOpacity: 1 })
-        .bindTooltip(`${nom} · ${Math.round(c.km * 2)} km A/R`, { direction: 'top', offset: [0, -8] })
-        .on('click', () => window.montrerCommune && montrerCommune(lieuConnu(nom)))
-        .addTo(carte);
-    });
     L.marker(VARCES, { icon: L.divIcon({ className: '', html: '<div class="pin"></div>', iconSize: [22, 22], iconAnchor: [11, 11] }) })
       .addTo(carte)
       .bindTooltip('Vitrelis · Varces', { permanent: true, direction: 'top', offset: [0, -14], className: 'etiquette' });
