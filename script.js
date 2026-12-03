@@ -49,7 +49,8 @@ const COMMUNES = {
   'Sassenage': { pos: [45.2050, 5.6650], km: 17.2, min: 19 },
   'Meylan': { pos: [45.2092, 5.7792], km: 21.7, min: 20 }
 };
-const supplement = km => km <= 10 ? 0 : km <= 25 ? 5 : 10;
+// Déplacement compté en ALLER-RETOUR par la route : moins de 10 km gratuit, 10 à 20 km 5 €, au-delà 10 €
+const supplement = kmAller => kmAller * 2 <= 10 ? 0 : kmAller * 2 <= 20 ? 5 : 10;
 const simple = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[-'’\s]+/g, ' ').trim();
 function volOiseau(a, b) {
   const r = Math.PI / 180;
@@ -78,7 +79,8 @@ async function calculerTrajet(lieu, avecTrace) {
       if (km === null) { km = volOiseau(VARCES, lieu.pos) * 1.3; min = km * 1.3 + 4; }
     }
   }
-  const res = { km: Math.round(km), kmExact: km, min: km ? Math.max(5, Math.round(min)) : 0, sup: supplement(km), trace };
+  // km = aller-retour (affiché), min = temps de trajet aller
+  const res = { km: Math.round(km * 2), min: km ? Math.max(5, Math.round(min)) : 0, sup: supplement(km), trace };
   return (memoTrajets[cle] = res);
 }
 const lien = page => document.getElementById('p-' + page) ? '#' + page : page + '.html'; // marche aussi dans le fichier unique
@@ -158,17 +160,23 @@ if (blocCarte) {
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 18, opacity: .9
     }).addTo(carte);
+    // Les 2 zones suivent les routes (et donc le relief) : 10 km et 20 km aller-retour depuis Varces
+    let bounds = L.latLngBounds(Object.values(COMMUNES).map(c => c.pos)).pad(.12);
+    if (typeof ZONES_ROUTE !== 'undefined') { // zones.js chargé
+      const z20 = L.polygon(ZONES_ROUTE[20], { color: '#f2b632', weight: 3, dashArray: '8 6', fillColor: '#f2b632', fillOpacity: .14 }).addTo(carte);
+      L.polygon(ZONES_ROUTE[10], { color: '#2fae74', weight: 3, fillColor: '#2fae74', fillOpacity: .25 }).addTo(carte);
+      bounds = z20.getBounds().extend(bounds).pad(.03);
+    }
     Object.entries(COMMUNES).forEach(([nom, c]) => {
       if (!c.km) return;
-      L.circleMarker(c.pos, { radius: 8, color: '#fff', weight: 2, fillColor: COULEURS[supplement(c.km)], fillOpacity: 1 })
-        .bindTooltip(`${nom} · ${Math.round(c.km)} km`, { direction: 'top', offset: [0, -8] })
+      L.circleMarker(c.pos, { radius: 7, color: '#fff', weight: 2, fillColor: COULEURS[supplement(c.km)], fillOpacity: 1 })
+        .bindTooltip(`${nom} · ${Math.round(c.km * 2)} km A/R`, { direction: 'top', offset: [0, -8] })
         .on('click', () => window.montrerCommune && montrerCommune(lieuConnu(nom)))
         .addTo(carte);
     });
     L.marker(VARCES, { icon: L.divIcon({ className: '', html: '<div class="pin"></div>', iconSize: [22, 22], iconAnchor: [11, 11] }) })
       .addTo(carte)
       .bindTooltip('Vitrelis · Varces', { permanent: true, direction: 'top', offset: [0, -14], className: 'etiquette' });
-    const bounds = L.latLngBounds(Object.values(COMMUNES).map(c => c.pos)).pad(.12);
     carte.fitBounds(bounds);
     window.carteVitrelis = { carte, bounds };
   } else {
@@ -192,8 +200,8 @@ if (boiteTrajet) {
     boiteTrajet.innerHTML = `
       <h3>📍 ${lieu.nom}</h3>
       <div class="trajet-chiffres">
-        <div><b>${t.km ? '≈ ' + t.km + ' km' : 'Sur place'}</b><span>par la route depuis Varces</span></div>
-        <div><b>≈ ${t.min || 5} min</b><span>de trajet</span></div>
+        <div><b>${t.km ? '≈ ' + t.km + ' km' : 'Sur place'}</b><span>aller-retour par la route</span></div>
+        <div><b>≈ ${t.min || 5} min</b><span>de trajet (aller)</span></div>
         <div><b>${dep}</b><span>déplacement</span></div>
       </div>
       <p class="trajet-exemple">Exemple : 6 fenêtres + 1 baie vitrée = 57 €${t.sup ? ' + ' + t.sup + ' € de déplacement' : ', déplacement inclus'} → <strong>${euros(57 + t.sup)}</strong></p>
@@ -209,7 +217,7 @@ if (boiteTrajet) {
         t.trace ? L.polyline(t.trace, { color: '#fff', weight: 4, opacity: .95 })
                 : L.polyline([VARCES, lieu.pos], { color: '#fff', weight: 3, dashArray: '6 8' }),
         L.circleMarker(lieu.pos, { radius: 10, color: '#fff', weight: 3, fillColor: COULEURS[t.sup], fillOpacity: 1 })
-          .bindTooltip(lieu.nom + (t.km ? ' · ≈ ' + t.km + ' km' : ''), { permanent: true, direction: 'right', offset: [10, 0], className: 'etiquette' })
+          .bindTooltip(lieu.nom + (t.km ? ' · ≈ ' + t.km + ' km A/R' : ''), { permanent: true, direction: 'right', offset: [10, 0], className: 'etiquette' })
       ]).addTo(carte);
       if (t.km) carte.flyToBounds(L.latLngBounds(t.trace || [VARCES, lieu.pos]).pad(.3), { duration: .8 });
     }
@@ -232,7 +240,7 @@ if (document.getElementById('simNet')) {
     else if (attente) txt = 'calcul du déplacement…';
     else if (trajetSim) {
       total += trajetSim.sup;
-      txt = trajetSim.sup ? `dont ${trajetSim.sup} € de déplacement (≈ ${trajetSim.km} km)` : 'déplacement inclus';
+      txt = trajetSim.sup ? `dont ${trajetSim.sup} € de déplacement (≈ ${trajetSim.km} km aller-retour)` : 'déplacement inclus';
     } else txt = 'hors déplacement : indiquez votre commune';
     document.getElementById('simNet').textContent = euros(total);
     document.getElementById('simDep').textContent = txt;
